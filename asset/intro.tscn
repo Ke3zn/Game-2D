@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cintrovideo01"]
 
 [ext_resource type="Script" path="res://sc/intro.gd" id="1_intro"]
-[ext_resource type="VideoStream" path="res://asset/tim-elbeje-intro.ogv" id="2_intro_ogv"]
+[ext_resource type="VideoStream" path="res://asset/intro-elbeje.ogv" id="2_intro_ogv"]
 [ext_resource type="FontFile" path="res://asset/ui/PixelifySans.ttf" id="3_font"]
 
 [node name="Intro" type="Control"]
