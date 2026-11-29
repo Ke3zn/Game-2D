@@ -6,7 +6,7 @@ extends Node2D
 @onready var fade_rect: ColorRect = $FadeCanvas/FadeRect
 @onready var sleep_notify: Control = $FadeCanvas/SleepNotify
 
-const QUIET_BGM_PATH := "res://asset/music/background music/baim_quite_place_backsound.wav"
+const QUIET_BGM_PATH := "res://asset/music/background music/Big Circle - Baim Hilal.wav"
 
 var _can_sleep: bool = false
 var _can_exit: bool = false

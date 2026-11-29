@@ -26,7 +26,7 @@ const SHOP_ITEMS := [
 	{
 		"id": "bat_upgrade",
 		"name": "Pentungan Kayu",
-		"desc": "Pentungan berlapis besi. +10 Damage pukulan.",
+		"desc": "Pentungan berlapis besi. +10 Serangan pukulan.",
 		"price": 50,
 		"icon": "res://asset/ui/icon_bat_upgrade.png",
 		"unique": true,
@@ -35,7 +35,7 @@ const SHOP_ITEMS := [
 	{
 		"id": "forest_axe",
 		"name": "Kapak Penjaga",
-		"desc": "Kapak tajam berkekuatan tinggi. +20 Damage & +8 Jangkauan.",
+		"desc": "Kapak tajam berkekuatan tinggi. +20 Serangan & +8 Jangkauan.",
 		"price": 120,
 		"icon": "res://asset/ui/icon_axe.png",
 		"unique": true,
@@ -45,7 +45,7 @@ const SHOP_ITEMS := [
 	{
 		"id": "light_armor",
 		"name": "Pelindung Baja Ringan",
-		"desc": "Mengurangi 25% damage musuh & menambah +25 Max Darah.",
+		"desc": "Mengurangi 25% serangan musuh & menambah +25 Maks Darah.",
 		"price": 80,
 		"icon": "res://asset/ui/icon_shield.png",
 		"unique": true,

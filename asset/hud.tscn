@@ -558,7 +558,7 @@ theme_override_colors/font_color = Color(1, 0.92, 0.9, 1)
 theme_override_colors/font_outline_color = Color(0.08, 0.04, 0.04, 1)
 theme_override_constants/outline_size = 4
 theme_override_font_sizes/font_size = 15
-text = "BLOOD"
+text = "DARAH"
 
 [node name="BloodValLabel" type="Label" parent="Control/TopLeftContainer/StatsContainer/BloodHeader"]
 unique_name_in_owner = true
@@ -625,7 +625,7 @@ theme_override_colors/font_color = Color(1, 0.95, 0.82, 1)
 theme_override_colors/font_outline_color = Color(0.08, 0.06, 0.02, 1)
 theme_override_constants/outline_size = 4
 theme_override_font_sizes/font_size = 15
-text = "ENERGY"
+text = "ENERGI"
 
 [node name="EnergyValLabel" type="Label" parent="Control/TopLeftContainer/StatsContainer/EnergyHeader"]
 unique_name_in_owner = true
@@ -939,7 +939,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.35, 0.25, 0.15, 1)
 theme_override_font_sizes/font_size = 15
-text = "Lari (Sprint)"
+text = "Berlari"
 
 [node name="SprintKey" type="Label" parent="Control/ControlsGuide/Margin/VBox/GuideContent/RowSprint"]
 layout_mode = 2
@@ -961,7 +961,7 @@ text = "Serang pakai senjata"
 layout_mode = 2
 theme_override_colors/font_color = Color(0.12, 0.12, 0.12, 1)
 theme_override_font_sizes/font_size = 15
-text = "Spasi / Klik Mouse"
+text = "Spasi / Klik Kiri"
 
 [node name="RowTalk" type="HBoxContainer" parent="Control/ControlsGuide/Margin/VBox/GuideContent"]
 layout_mode = 2
@@ -993,7 +993,7 @@ text = "Ambil Barang"
 layout_mode = 2
 theme_override_colors/font_color = Color(0.12, 0.12, 0.12, 1)
 theme_override_font_sizes/font_size = 15
-text = "[ E ] Item"
+text = "[ E ] Barang"
 
 [node name="RowDoor" type="HBoxContainer" parent="Control/ControlsGuide/Margin/VBox/GuideContent"]
 layout_mode = 2
@@ -1288,7 +1288,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.18, 0.12, 0.08, 1)
 theme_override_font_sizes/font_size = 20
-text = "TAS PENYIMPANAN / INVENTORY"
+text = "TAS PENYIMPANAN"
 
 [node name="InvCloseBtn" type="Button" parent="Control/InventoryModal/InvPanel/Margin/VBox/Header"]
 unique_name_in_owner = true
@@ -1614,7 +1614,7 @@ theme_override_colors/font_color = Color(1, 0.9, 0.5, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 3
 theme_override_font_sizes/font_size = 15
-text = "👑 SLIME KING"
+text = "👑 RAJA SLIME"
 
 [node name="BossHpValLabel" type="Label" parent="Control/BossBarContainer/HBox"]
 unique_name_in_owner = true
@@ -1693,7 +1693,7 @@ theme_override_colors/font_color = Color(1, 0.85, 0.2, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 4
 theme_override_font_sizes/font_size = 20
-text = "Kamu Berhasil Mengalahkan Boss!"
+text = "Kamu Berhasil Mengalahkan Bos!"
 horizontal_alignment = 1
 
 [node name="GameOverModal" type="Control" parent="Control"]

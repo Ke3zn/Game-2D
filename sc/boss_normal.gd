@@ -4,8 +4,8 @@ class_name BossNormal
 signal health_changed(current: float, max_val: float)
 signal died()
 
-@export var boss_name: String = "🔥 BOSS PEMBAKAR"
-@export var evil_boss_name: String = "EVIL BOSS PEMBAKAR"
+@export var boss_name: String = "🔥 BOS PEMBAKAR"
+@export var evil_boss_name: String = "🔥 BOS PEMBAKAR IBLIS"
 @export var max_health: float = 250.0
 @export var health: float = 250.0
 @export var stick_damage: float = 5.0

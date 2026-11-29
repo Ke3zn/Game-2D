@@ -1275,7 +1275,7 @@ func start_quest_2() -> void:
 	get_tree().set_meta("quest_status", quest_status)
 	get_tree().set_meta("quest_current_count", quest_current_count)
 	_update_quest_ui()
-	_show_quest_notif("📜 Quest 2 Baru: Pergi ke Forest!", Color(0.85, 0.55, 0.12, 1.0))
+	_show_quest_notif("📜 Misi 2 Baru: Pergi ke Hutan!", Color(0.85, 0.55, 0.12, 1.0))
 
 func add_quest_progress(target_type: String, amount: int = 1) -> void:
 	if quest_status != "IN_PROGRESS" and quest_status != "QUEST2_SLIME":
@@ -1304,7 +1304,7 @@ func complete_quest_2() -> void:
 	get_tree().set_meta("quest_status", quest_status)
 	add_coins(25)
 	_update_quest_ui()
-	_show_quest_notif("✓ Quest 2 Telah Selesai!", Color(0.2, 0.65, 0.3, 1.0))
+	_show_quest_notif("✓ Misi 2 Telah Selesai!", Color(0.2, 0.65, 0.3, 1.0))
 
 func _show_quest_notif(msg: String, border_col: Color = Color(0.2, 0.65, 0.3, 1.0)) -> void:
 	var ctrl := get_node_or_null("Control")
@@ -1365,7 +1365,7 @@ func _update_quest_ui() -> void:
 		if quest_title_label: quest_title_label.text = "Temui Kakek"
 		if quest_progress_label: quest_progress_label.visible = false
 	elif quest_status == "IN_PROGRESS":
-		if quest_title_label: quest_title_label.text = "Misi Kakek: Lihat kelokasi tempat kebakaran tersebut"
+		if quest_title_label: quest_title_label.text = "Misi Kakek: Lihat ke lokasi tempat kebakaran tersebut"
 		if quest_progress_label: quest_progress_label.visible = false
 	elif quest_status == "EXTINGUISH_TREES":
 		if quest_title_label: quest_title_label.text = "Padamkan api dari pohon"
@@ -1391,13 +1391,13 @@ func _update_quest_ui() -> void:
 		if quest_title_label: quest_title_label.text = "Misi Selesai! (Kembali ke Kakek)"
 		if quest_progress_label: quest_progress_label.visible = false
 	elif quest_status == "COMPLETED":
-		if quest_title_label: quest_title_label.text = "Temui Kakek (Quest 2)"
+		if quest_title_label: quest_title_label.text = "Temui Kakek (Misi 2)"
 		if quest_progress_label: quest_progress_label.visible = false
 	elif quest_status == "QUEST2_GO_FOREST":
-		if quest_title_label: quest_title_label.text = "Pergi ke Forest"
+		if quest_title_label: quest_title_label.text = "Pergi ke Hutan"
 		if quest_progress_label: quest_progress_label.visible = false
 	elif quest_status == "QUEST2_EXPLORE_FOREST":
-		if quest_title_label: quest_title_label.text = "Jelajahi Forest"
+		if quest_title_label: quest_title_label.text = "Jelajahi Hutan"
 		if quest_progress_label: quest_progress_label.visible = false
 	elif quest_status == "QUEST2_SLIME":
 		if quest_title_label: quest_title_label.text = "Bunuh slime-slime ini"
@@ -1406,13 +1406,13 @@ func _update_quest_ui() -> void:
 			quest_progress_label.text = "• Slime terbasmi: %d / %d" % [quest_current_count, quest_target_count]
 			quest_progress_label.add_theme_color_override("font_color", Color(0.3, 0.22, 0.15, 1.0))
 	elif quest_status == "QUEST2_READY":
-		if quest_title_label: quest_title_label.text = "Quest 2 Selesai! (Kembali ke Kakek)"
+		if quest_title_label: quest_title_label.text = "Misi 2 Selesai! (Kembali ke Kakek)"
 		if quest_progress_label: quest_progress_label.visible = false
 	elif quest_status == "QUEST2_COMPLETED":
 		if quest_title_label: quest_title_label.text = "✓ Semua Misi Selesai"
 		if quest_progress_label:
 			quest_progress_label.visible = true
-			quest_progress_label.text = "Desa dan Forest telah aman!"
+			quest_progress_label.text = "Desa dan Hutan telah aman!"
 			quest_progress_label.add_theme_color_override("font_color", Color(0.2, 0.5, 0.25, 1.0))
 	quest_tracker.size.y = 0
 	_update_cliff_boss_gate()

@@ -4,7 +4,7 @@ class_name BossSlime
 signal health_changed(current: float, max_val: float)
 signal died()
 
-@export var boss_name: String = "👑 SLIME KING"
+@export var boss_name: String = "👑 RAJA SLIME"
 @export var max_health: float = 180.0
 @export var health: float = 180.0
 @export var damage: float = 10.0

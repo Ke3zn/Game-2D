@@ -1,7 +1,7 @@
 extends Control
 
 const GAME_SCENE_PATH := "res://asset/game.tscn"
-const OPENING_BGM_PATH := "res://asset/music/background music/baim_opening_backsound.wav"
+const OPENING_BGM_PATH := "res://asset/music/background music/Exriver - Baim Hilal.wav"
 
 @onready var menu_buttons: Array[Button] = [
 	%BtnStart,
@@ -11,20 +11,20 @@ const OPENING_BGM_PATH := "res://asset/music/background music/baim_opening_backs
 	%BtnQuit
 ]
 @onready var cursor_label: Label = %MenuCursor
-@onready var title_banner: Control = %TitleBanner
 @onready var guide_modal: Control = %GuideModal
 @onready var settings_modal: Control = %SettingsModal
 @onready var credit_modal: Control = %CreditModal
+@onready var credit_scroll: ScrollContainer = %CreditScroll
 @onready var volume_slider: HSlider = %VolumeSlider
 @onready var volume_val_label: Label = %VolumeValLabel
 @onready var fade_rect: ColorRect = %FadeRect
 @onready var particles_layer: Control = %ParticlesLayer
-@onready var hero_preview: TextureRect = %HeroPreview
 
 var _selected_idx: int = 0
 var _is_starting: bool = false
 var _cursor_tween: Tween
 var _bgm_player: AudioStreamPlayer
+var _empty_btn_box := StyleBoxEmpty.new()
 
 func _ready() -> void:
 	_bgm_player = AudioStreamPlayer.new()
@@ -45,19 +45,6 @@ func _ready() -> void:
 		var ft = create_tween()
 		ft.tween_property(fade_rect, "color:a", 0.0, 0.45)
 		ft.tween_callback(func(): fade_rect.visible = false)
-
-	# Animasi melayang lembut pada banner judul
-	if title_banner:
-		var base_y = title_banner.position.y
-		var bt = create_tween().set_loops()
-		bt.tween_property(title_banner, "position:y", base_y - 5.0, 1.8).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-		bt.tween_property(title_banner, "position:y", base_y + 3.0, 1.8).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-
-	# Animasi idle ringan pada preview karakter
-	if hero_preview:
-		var ht = create_tween().set_loops()
-		ht.tween_property(hero_preview, "scale", Vector2(1.03, 0.97), 1.0).set_trans(Tween.TRANS_SINE)
-		ht.tween_property(hero_preview, "scale", Vector2(1.0, 1.0), 1.0).set_trans(Tween.TRANS_SINE)
 
 	# Hubungkan tombol menu
 	for i in range(menu_buttons.size()):
@@ -101,11 +88,11 @@ func _align_menu_buttons() -> void:
 	var vp_sz := size
 	var sc := maxf(vp_sz.x / tex_sz.x, vp_sz.y / tex_sz.y)
 	var origin := (vp_sz - tex_sz * sc) * 0.5
-	# Tutupi kotak kayu di gambar 1024x576 (x=[384..652], y=[290..468]) agar 5 tombol muat rapi
-	panel.position = origin + Vector2(384.0, 290.0) * sc
-	panel.size = Vector2(268.0, 178.0) * sc
-	vbox.add_theme_constant_override("separation", roundi(3.5 * sc))
-	var fsize := maxi(16, roundi(14.5 * sc))
+	# Sejajarkan hitbox 5 tombol transparan tepat di atas tulisan pada papan kayu gambar menu (1024x571)
+	panel.position = origin + Vector2(404.0, 318.0) * sc
+	panel.size = Vector2(220.0, 161.0) * sc
+	vbox.add_theme_constant_override("separation", roundi(2.0 * sc))
+	var fsize := maxi(14, roundi(13.0 * sc))
 	for btn in menu_buttons:
 		if btn:
 			btn.add_theme_font_size_override("font_size", fsize)
@@ -140,26 +127,29 @@ func _on_btn_hovered(idx: int) -> void:
 
 func _update_cursor(idx: int, animate: bool = true) -> void:
 	_selected_idx = clampi(idx, 0, menu_buttons.size() - 1)
-	var idle_color := Color(0.75, 0.74, 0.68, 0.95)
-	var active_color := Color(1.0, 0.96, 0.82, 1.0)
+	var transparent := Color(0, 0, 0, 0)
 	for i in range(menu_buttons.size()):
 		var btn = menu_buttons[i]
 		if not btn:
 			continue
 		var is_active := (i == _selected_idx)
-		btn.add_theme_color_override("font_color", active_color if is_active else idle_color)
-		btn.add_theme_color_override("font_hover_color", active_color)
-		btn.add_theme_color_override("font_pressed_color", active_color)
+		btn.add_theme_color_override("font_color", transparent)
+		btn.add_theme_color_override("font_hover_color", transparent)
+		btn.add_theme_color_override("font_pressed_color", transparent)
 		var active_box := btn.get_theme_stylebox("hover")
 		if is_active and active_box:
 			btn.add_theme_stylebox_override("normal", active_box)
 		else:
-			btn.remove_theme_stylebox_override("normal")
+			btn.add_theme_stylebox_override("normal", _empty_btn_box)
 
 	if cursor_label and menu_buttons[_selected_idx]:
 		var target_btn = menu_buttons[_selected_idx]
+		var bg := get_node_or_null("MainScreenBg") as TextureRect
+		var sc := 1.0
+		if bg and bg.texture and bg.texture.get_size().x > 0.0:
+			sc = maxf(size.x / bg.texture.get_size().x, size.y / bg.texture.get_size().y)
 		var target_y = target_btn.global_position.y + (target_btn.size.y - cursor_label.size.y) * 0.5
-		var target_x = target_btn.global_position.x + 14.0
+		var target_x = target_btn.global_position.x + 12.0 * sc
 		if animate:
 			if _cursor_tween and _cursor_tween.is_valid():
 				_cursor_tween.kill()
@@ -206,6 +196,8 @@ func _on_settings_pressed() -> void:
 func _on_credit_pressed() -> void:
 	if credit_modal:
 		credit_modal.visible = true
+	if credit_scroll:
+		credit_scroll.scroll_vertical = 0
 	if guide_modal:
 		guide_modal.visible = false
 	if settings_modal:

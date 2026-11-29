@@ -138,9 +138,9 @@ func interact() -> void:
 		hud.start_dialogue(npc_name, lines)
 	elif q_status == "COMPLETED":
 		lines = [
-			"Kakek: Rojali, Kakek minta tolong ke kamu untuk membasmi sebuah monster yang ada di Forest kita, karena para warga desa mulai cemas dengan munculnya monster itu. Sehingga beberapa hari ini mereka sudah tidak melakukan kerja menebang pohon. Coba kamu cek ke sana.",
+			"Kakek: Rojali, Kakek minta tolong ke kamu untuk membasmi sebuah monster yang ada di hutan kita, karena para warga desa mulai cemas dengan munculnya monster itu. Sehingga beberapa hari ini mereka sudah tidak melakukan kerja menebang pohon. Coba kamu cek ke sana.",
 			"Rojali: Baik, Kek, Rojali akan ke sana untuk mengeceknya, tapi Rojali akan dapat... ehemm (sambil memegang kantong celana)",
-			"Kakek: Ohh tentu dong, bisa aja kamu! Urusan itu gampang, Kakek sudah menyiapkan uangnya. Sudah, segera pergi sana ke Forest untuk mengeceknya!",
+			"Kakek: Ohh tentu dong, bisa aja kamu! Urusan itu gampang, Kakek sudah menyiapkan uangnya. Sudah, segera pergi sana ke hutan untuk mengeceknya!",
 			"Rojali: Wahh, baik Kek, segera meluncur ke lokasinya!"
 		]
 		var on_q2_start := func() -> void:
@@ -151,12 +151,12 @@ func interact() -> void:
 		hud.start_dialogue(npc_name, lines)
 	elif q_status in ["QUEST2_GO_FOREST", "QUEST2_EXPLORE_FOREST", "QUEST2_SLIME"]:
 		lines = [
-			"Kakek: Hati-hati di Forest ya, Rojali! Cek dan basmi monster yang mengganggu di sana agar warga bisa bekerja lagi!"
+			"Kakek: Hati-hati di hutan ya, Rojali! Cek dan basmi monster yang mengganggu di sana agar warga bisa bekerja lagi!"
 		]
 		hud.start_dialogue(npc_name, lines)
 	elif q_status == "QUEST2_READY":
 		lines = [
-			"Rojali: Kakek, Rojali telah mengalahkan monsternya! Ternyata monsternya itu adalah slime besar, Kek, pantas saja warga tidak berani ke Forest.",
+			"Rojali: Kakek, Rojali telah mengalahkan monsternya! Ternyata monsternya itu adalah slime besar, Kek, pantas saja warga tidak berani ke hutan.",
 			"Kakek: Oala, seperti itu ya Rojali. Terima kasih telah membantu ya Rojali, ini dia upah yang telah Kakek janjikan tadi.",
 			"Rojali: Sama-sama, Kek! Kalau butuh apa-apa panggil saja Rojali, Rojali akan membantunya asal ada... hehehe, tau lah ya Kek maksud Rojali apa.",
 			"Kakek: Iya, Kakek akan bilang kalau Kakek butuh bantuan lagi. Yee lain kali kalau mau menolong harus ikhlas Rojali, jangan minta upah melulu!",

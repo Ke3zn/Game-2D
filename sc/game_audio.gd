@@ -1,7 +1,7 @@
 extends Node
 
-const BGM_QUIET_PATH := "res://asset/music/background music/baim_quite_place_backsound.wav"
-const BGM_BATTLE_PATH := "res://asset/music/background music/baim_battle_backsound.wav"
+const BGM_QUIET_PATH := "res://asset/music/background music/Big Circle - Baim Hilal.wav"
+const BGM_BATTLE_PATH := "res://asset/music/background music/Go Knife - Baim Hilal.wav"
 const SFX_FIRE_PATH := "res://asset/music/sfx/fire.wav"
 
 const FIRE_HEAR_RADIUS := 185.0

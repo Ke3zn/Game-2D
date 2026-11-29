@@ -276,8 +276,8 @@ func _draw() -> void:
 	# 6. Label Wilayah akurat sesuai posisi map
 	var font := _ui_font if _ui_font else ThemeDB.fallback_font
 	if font:
-		_draw_outlined_text(font, _world_to_minimap(Vector2(370, 90), center, r), "Boss", 10, Color(1.0, 0.84, 0.78, 1.0))
-		_draw_outlined_text(font, _world_to_minimap(Vector2(1287, 140), center, r), "Forest", 10, Color(0.95, 1.0, 0.90, 1.0))
+		_draw_outlined_text(font, _world_to_minimap(Vector2(370, 90), center, r), "Bos", 10, Color(1.0, 0.84, 0.78, 1.0))
+		_draw_outlined_text(font, _world_to_minimap(Vector2(1287, 140), center, r), "Hutan", 10, Color(0.95, 1.0, 0.90, 1.0))
 		_draw_outlined_text(font, my_house_m + Vector2(0, -8), "Rumah", 8, Color(0.70, 0.92, 1.0, 1.0))
 		_draw_outlined_text(font, store_m + Vector2(0, 11), "Toko", 8, Color(1.0, 0.90, 0.45, 1.0))
 		if show_kakek_marker:
